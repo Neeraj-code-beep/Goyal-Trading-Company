@@ -12,7 +12,7 @@ interface AnnouncementBarProps {
 }
 
 export function AnnouncementBar({
-  message = 'B2B Bulk Sportswear & Uniform Manufacturing • Domestic & Global Delivery • Est. 2000',
+  message = 'B2B Sportswear, Activewear & Garment Manufacturing • Bulk Wholesale Inquiries',
   link,
   linkText = 'Learn more',
   dismissible = true,
@@ -46,7 +46,7 @@ export function AnnouncementBar({
           animate={{ opacity: 1, height: 40 }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="bg-accent text-white h-[40px]"
+          className="bg-primary text-white border-b border-primary-light/30 h-[40px]"
           style={{ height: isAnimatingOut ? 0 : 40 }}
         >
           <div className="container mx-auto px-6 h-full flex items-center justify-center relative">
@@ -64,7 +64,7 @@ export function AnnouncementBar({
             {dismissible && (
               <button
                 onClick={handleDismiss}
-                className="absolute right-6 w-6 h-6 flex items-center justify-center hover:bg-accent-dark rounded transition-colors"
+                className="absolute right-6 w-6 h-6 flex items-center justify-center hover:bg-primary-light rounded transition-colors"
                 aria-label="Close announcement"
               >
                 <X size={16} />

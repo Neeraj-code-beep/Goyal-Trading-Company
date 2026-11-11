@@ -13,14 +13,16 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-10 h-10 bg-accent rounded flex items-center justify-center">
-                <span className="font-sans text-white font-bold text-lg">G</span>
-              </div>
-              <span className="font-sans text-h3-mobile md:text-h3-tablet lg:text-h3">Goyal Trading</span>
+            <div className="mb-4">
+              <h2 className="font-sans font-bold tracking-tight text-white text-xl md:text-2xl leading-tight">
+                Goyal Trading Company
+              </h2>
+              <p className="font-sans text-xs uppercase tracking-wider text-accent font-semibold mt-1">
+                Textile &amp; Sportswear Manufacturing
+              </p>
             </div>
             <p className="font-body text-white/80 text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm">
-              Premium wholesale textile manufacturing for global retailers. Custom manufacturing with transparent pricing and verified quality.
+              B2B wholesale garment and sportswear manufacturing for commercial, educational, and corporate apparel requirements.
             </p>
             {/* Contact Info */}
             <div className="space-y-3 pt-4">
@@ -55,7 +57,7 @@ export function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="font-body text-white/80 hover:text-brand-orange transition-colors text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm"
+                    className="font-body text-white/80 hover:text-accent transition-colors text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm"
                   >
                     {item.name}
                   </Link>
@@ -72,7 +74,7 @@ export function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="font-body text-white/80 hover:text-brand-orange transition-colors text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm"
+                    className="font-body text-white/80 hover:text-accent transition-colors text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm"
                   >
                     {item.name}
                   </Link>
@@ -89,7 +91,7 @@ export function Footer() {
                 <li key={item.name}>
                   <Link
                     href={item.href}
-                    className="font-body text-white/80 hover:text-brand-orange transition-colors text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm"
+                    className="font-body text-white/80 hover:text-accent transition-colors text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm"
                   >
                     {item.name}
                   </Link>
