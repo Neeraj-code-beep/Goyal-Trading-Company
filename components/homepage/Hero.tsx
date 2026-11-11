@@ -1,231 +1,125 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { Button } from '@/components/ui/Button'
-import { heroSlides } from '@/data/hero-images'
+import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { ArrowRight, ShieldCheck, Shirt, Layers } from 'lucide-react'
+import { Button } from '@/components/ui/Button'
+import { Container } from '@/components/ui/Container'
+import { ProductImageFallback } from '@/components/ui/ProductImageFallback'
 
 export function Hero() {
-  const { scrollY } = useScroll()
-  const y = useTransform(scrollY, [0, 500], [0, 200])
-  const prefersReducedMotion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
-
-  const [currentIndex, setCurrentIndex] = useState(0)
-
-  useEffect(() => {
-    if (prefersReducedMotion) return
-
-    const interval = setInterval(() => {
-      setCurrentIndex((prev) => (prev + 1) % heroSlides.length)
-    }, 6000)
-
-    return () => clearInterval(interval)
-  }, [prefersReducedMotion])
-
-  const currentSlide = heroSlides[currentIndex]
-
-  const slideVariants = {
-    enter: (direction: number) => ({
-      opacity: 0,
-      y: direction > 0 ? 20 : -20,
-      scale: 0.95,
-    }),
-    center: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        duration: 0.4,
-        ease: 'easeOut',
-      },
-    },
-    exit: (direction: number) => ({
-      opacity: 0,
-      y: direction < 0 ? 20 : -20,
-      scale: 0.95,
-      transition: {
-        duration: 0.3,
-        ease: 'easeIn',
-      },
-    }),
-  }
+  const [imageError, setImageError] = useState(false)
 
   return (
-    <section className="relative min-h-[80vh] lg:min-h-[100vh] flex items-center overflow-hidden">
-      {/* Background Image Layer */}
-      <AnimatePresence mode="popLayout" initial={false}>
-        <motion.div
-          key={currentSlide.imageUrl}
-          initial={{ opacity: 0, scale: 1.05 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 1.05 }}
-          transition={{ duration: 0.8, ease: 'easeInOut' }}
-          className="absolute inset-0 z-0"
-        >
-          <Image
-            src={currentSlide.imageUrl}
-            alt={currentSlide.imageAlt}
-            fill
-            priority={currentIndex === 0}
-            sizes="100vw"
-            quality={85}
-            className="object-cover object-center"
-          />
-        </motion.div>
-      </AnimatePresence>
+    <section className="relative bg-surface-neutral border-b border-gray-200/80 overflow-hidden py-12 sm:py-16 md:py-20 lg:py-24">
+      <Container size="default">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left Column: Heading Hierarchy & B2B Actions */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* Overline Badge */}
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-primary/5 border border-primary/10 rounded-full">
+              <span className="w-2 h-2 rounded-full bg-accent" />
+              <span className="font-sans text-xs md:text-sm font-semibold uppercase tracking-wider text-primary">
+                B2B Apparel &amp; Sportswear Manufacturing
+              </span>
+            </div>
 
-      {/* Gradient overlays for readability - lighter for better image visibility */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-br from-primary/40 via-primary-dark/35 to-accent/30" />
-      <div className="absolute inset-0 z-10 bg-gradient-to-t from-black/30 via-black/15 to-black/20" />
-      <div className="absolute bottom-0 left-0 right-0 h-48 z-10 bg-gradient-to-t from-primary/50 to-transparent" />
+            {/* Main Headline */}
+            <h1 className="font-sans text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-bold text-primary tracking-tight leading-[1.12]">
+              Wholesale Apparel &amp; Sportswear Manufacturing Built for Reliability
+            </h1>
 
-      {/* Animated Background Pattern */}
-      <motion.div
-        style={{
-          y: prefersReducedMotion ? 0 : y,
-          backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
-          backgroundSize: '40px 40px'
-        }}
-        className="absolute inset-0 z-10 opacity-10"
-      />
+            {/* Supporting Text */}
+            <p className="font-body text-base md:text-lg text-gray-600 leading-relaxed max-w-2xl">
+              <strong className="font-semibold text-primary">Goyal Trading Company</strong> specializes in the manufacturing and wholesale supply of track suits, athletic gear, school uniforms, and corporate apparel for institutional and commercial buyers.
+            </p>
 
-      {/* Content */}
-      <div className="relative z-10 container mx-auto px-6 py-20">
-        <div className="max-w-[1000px] mx-auto">
-          {/* Synchronized Content with Crossfade */}
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div
-              key={currentIndex}
-              variants={slideVariants}
-              initial="enter"
-              animate="center"
-              exit="exit"
-              custom={1}
-              className="text-center"
-            >
-              {/* Eyebrow - Changes with slide */}
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, ease: 'easeOut' }}
-                className="mb-4"
-              >
-                <span className="font-sans text-caption font-semibold text-accent uppercase tracking-wider">
-                  {currentSlide.eyebrow}
-                </span>
-              </motion.div>
+            {/* Dual CTAs */}
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Button variant="primary" size="lg" asChild>
+                <Link href="/products" className="inline-flex items-center gap-2">
+                  <span>Explore Products</span>
+                  <ArrowRight size={18} />
+                </Link>
+              </Button>
+              <Button variant="secondary" size="lg" asChild>
+                <Link href="/contact/request-quote">Request a Quote</Link>
+              </Button>
+            </div>
 
-              {/* Headline - Changes with slide */}
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut', delay: 0.1 }}
-                className="font-sans text-display-1-mobile md:text-display-1-tablet lg:text-display-1 text-white mb-6 leading-tight"
-              >
-                {currentSlide.title}
-              </motion.h1>
+            {/* Neutral Verified Operational Attributes */}
+            <div className="pt-8 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/5 rounded-lg text-primary flex-shrink-0 mt-0.5">
+                  <Shirt size={18} />
+                </div>
+                <div>
+                  <p className="font-sans text-xs font-semibold uppercase tracking-wider text-gray-500">Apparel Focus</p>
+                  <p className="font-sans text-sm font-semibold text-primary">Sportswear &amp; Activewear</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/5 rounded-lg text-primary flex-shrink-0 mt-0.5">
+                  <ShieldCheck size={18} />
+                </div>
+                <div>
+                  <p className="font-sans text-xs font-semibold uppercase tracking-wider text-gray-500">Order Model</p>
+                  <p className="font-sans text-sm font-semibold text-primary">Direct Wholesale &amp; Bulk</p>
+                </div>
+              </div>
+              <div className="flex items-start gap-3">
+                <div className="p-2 bg-primary/5 rounded-lg text-primary flex-shrink-0 mt-0.5">
+                  <Layers size={18} />
+                </div>
+                <div>
+                  <p className="font-sans text-xs font-semibold uppercase tracking-wider text-gray-500">Supply Scope</p>
+                  <p className="font-sans text-sm font-semibold text-primary">Custom &amp; Batch Orders</p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-              {/* Description - Changes with slide */}
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut', delay: 0.2 }}
-                className="font-body text-body-lg-mobile md:text-body-lg-tablet lg:text-body-lg text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed"
-              >
-                {currentSlide.description}
-              </motion.p>
+          {/* Right Column: Editorial Visual Showcase */}
+          <div className="lg:col-span-5">
+            <div className="relative w-full aspect-[4/5] max-h-[540px] rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shadow-sm">
+              {!imageError ? (
+                <Image
+                  src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80"
+                  alt="Athletic sportswear and track suits manufactured by Goyal Trading Company"
+                  fill
+                  priority
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                  className="object-cover object-center"
+                  onError={() => setImageError(true)}
+                />
+              ) : (
+                <ProductImageFallback
+                  categoryName="sports-wear"
+                  productName="Goyal Trading Company Apparel"
+                  aspectRatio="portrait"
+                  className="w-full h-full"
+                />
+              )}
 
-              {/* CTAs - Primary persistent, secondary changes with slide */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut', delay: 0.3 }}
-                className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12"
-              >
-                <Button variant="primary" size="lg" asChild>
-                  <Link href="/contact/request-quote">Request a Quote</Link>
-                </Button>
-                <Button
-                  variant="light-surface"
-                  size="lg"
-                  asChild
+              {/* Minimalist Editorial Floating Badge */}
+              <div className="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm rounded-lg p-3.5 border border-gray-200/80 shadow-sm flex items-center justify-between">
+                <div>
+                  <p className="font-sans text-xs font-semibold text-primary">Performance Track Suits &amp; Activewear</p>
+                  <p className="font-body text-[11px] text-gray-500">Precision stitching • Durable athletic fabric blends</p>
+                </div>
+                <Link
+                  href="/products/track-suits-activewear"
+                  className="font-sans text-xs font-semibold text-accent hover:text-accent-dark transition-colors inline-flex items-center gap-1 ml-2 flex-shrink-0"
                 >
-                  <Link href={currentSlide.secondaryCta.href}>{currentSlide.secondaryCta.label}</Link>
-                </Button>
-              </motion.div>
-
-              {/* Trust Metrics - Persistent */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut', delay: 0.4 }}
-                className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-3xl mx-auto"
-              >
-                {/* GST Registration */}
-                <div className="flex flex-col items-center gap-2">
-                  <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center">
-                    <span className="font-sans text-white font-bold text-xs">GST</span>
-                  </div>
-                  <span className="font-body text-white/80 text-xs">Registered</span>
-                </div>
-                {/* DGFT/IE Code */}
-                <div className="flex flex-col items-center gap-2">
-                  <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center">
-                    <span className="font-sans text-white font-bold text-xs">DGFT</span>
-                  </div>
-                  <span className="font-body text-white/80 text-xs">Export License</span>
-                </div>
-                {/* Established Year */}
-                <div className="flex flex-col items-center gap-2">
-                  <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center">
-                    <span className="font-sans text-white font-bold text-xs">2000</span>
-                  </div>
-                  <span className="font-body text-white/80 text-xs">Established</span>
-                </div>
-                {/* Dual Facilities */}
-                <div className="flex flex-col items-center gap-2">
-                  <div className="w-12 h-12 bg-white/10 backdrop-blur-sm rounded-lg flex items-center justify-center">
-                    <span className="font-sans text-white font-bold text-xs">2</span>
-                  </div>
-                  <span className="font-body text-white/80 text-xs">Units</span>
-                </div>
-              </motion.div>
-
-              {/* Manufacturing Focus - Persistent */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, ease: 'easeOut', delay: 0.5 }}
-                className="mt-8 flex flex-wrap justify-center gap-8 text-white/90"
-              >
-                <div className="text-center">
-                  <div className="font-sans text-h2-mobile md:text-h2-tablet lg:text-h2 font-bold text-white">B2B Bulk</div>
-                  <div className="font-body text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm text-white/70 mt-1">Manufacturing</div>
-                </div>
-                <div className="text-center">
-                  <div className="font-sans text-h2-mobile md:text-h2-tablet lg:text-h2 font-bold text-white">Global</div>
-                  <div className="font-body text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm text-white/70 mt-1">Export Supply</div>
-                </div>
-              </motion.div>
-            </motion.div>
-          </AnimatePresence>
+                  <span>Catalogue</span>
+                  <ArrowRight size={14} />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
-
-      {/* Progress Indicator */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex gap-2">
-        {heroSlides.map((_, index) => (
-          <button
-            key={index}
-            onClick={() => setCurrentIndex(index)}
-            className={`h-1 rounded-full transition-all duration-300 ${index === currentIndex ? 'w-8 bg-accent' : 'w-2 bg-white/30'
-              }`}
-            aria-label={`Go to slide ${index + 1}`}
-          />
-        ))}
-      </div>
+      </Container>
     </section>
   )
 }
