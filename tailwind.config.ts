@@ -11,7 +11,11 @@ const config = {
   theme: {
     container: {
       center: true,
-      padding: '2rem',
+      padding: {
+        DEFAULT: '1rem',
+        sm: '1.5rem',
+        lg: '2rem',
+      },
       screens: {
         '2xl': '1400px',
       },
@@ -27,6 +31,22 @@ const config = {
         'accent': '#ED8936',
         'accent-light': '#F6AD55',
         'accent-dark': '#DD6B20',
+        'coral': '#FA6755',
+        'brand-coral': '#FA6755',
+
+        // Surface & Background Tokens
+        'surface': {
+          DEFAULT: '#FFFFFF',
+          'neutral': '#F8FAFC',
+          'subtle': '#F1F5F9',
+          'muted': '#E2E8F0',
+          'dark': '#0F172A',
+          'card': '#FFFFFF',
+        },
+
+        // Border Tokens
+        'border-subtle': '#E2E8F0',
+        'border-strong': '#CBD5E1',
         
         // Legacy brand colors (for compatibility)
         'brand-navy': '#1A365D',
@@ -197,18 +217,19 @@ const config = {
       borderRadius: {
         'none': '0px',
         'sm': '0.25rem',
-        'md': '0.5rem',
+        'md': '0.375rem',
         'lg': '0.5rem',
         'xl': '0.75rem',
         '2xl': '1rem',
-        'full': '50%',
+        'full': '9999px',
       },
       boxShadow: {
         'none': 'none',
-        'sm': '0 2px 4px rgba(0, 0, 0, 0.1)',
-        'md': '0 4px 6px rgba(0, 0, 0, 0.1)',
-        'lg': '0 8px 16px rgba(0, 0, 0, 0.1)',
-        'xl': '0 16px 32px rgba(0, 0, 0, 0.1)',
+        'sm': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+        DEFAULT: '0 1px 3px 0 rgba(0, 0, 0, 0.06), 0 1px 2px -1px rgba(0, 0, 0, 0.06)',
+        'md': '0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -2px rgba(0, 0, 0, 0.04)',
+        'lg': '0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -4px rgba(0, 0, 0, 0.03)',
+        'xl': '0 20px 25px -5px rgba(0, 0, 0, 0.06), 0 8px 10px -6px rgba(0, 0, 0, 0.03)',
       },
       keyframes: {
         'accordion-down': {
