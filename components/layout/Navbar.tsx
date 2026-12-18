@@ -44,6 +44,22 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
     }
   }, [isMobileMenuOpen])
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setIsMegaMenuOpen(false)
+        setIsCapabilitiesOpen(false)
+        setIsMobileMenuOpen(false)
+        onMobileMenuChange?.(false)
+        setMobileNavLevel('main')
+        setSelectedFamily(null)
+        _setSelectedCategory(null)
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [onMobileMenuChange])
+
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false)
     onMobileMenuChange?.(false)
@@ -189,19 +205,13 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
         style={{ backdropFilter: isScrolled ? 'blur(12px)' : 'none' }}
       >
         <div className="container mx-auto px-6 h-full flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center gap-3 group">
-            <motion.div
-              animate={{ scale: isScrolled ? 0.95 : 1 }}
-              transition={{ duration: 0.3 }}
-              whileHover={{ scale: 1.05 }}
-            >
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center shadow-sm group-hover:shadow-md transition-shadow">
-                <span className="font-sans text-white font-bold text-lg">G</span>
-              </div>
-            </motion.div>
-            <span className="font-sans font-semibold text-primary text-lg hidden sm:block group-hover:text-accent transition-colors">
-              Goyal Trading
+          {/* Typographic Wordmark */}
+          <Link href="/" className="group flex flex-col justify-center py-1 select-none rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span className="font-sans font-bold tracking-tight text-primary text-base sm:text-lg md:text-xl leading-none group-hover:text-primary-light transition-colors whitespace-nowrap">
+              Goyal Trading Company
+            </span>
+            <span className="font-sans text-[10px] sm:text-[11px] tracking-wider uppercase text-gray-500 font-medium mt-1 leading-none">
+              Textile & Sportswear Manufacturing
             </span>
           </Link>
 
@@ -288,7 +298,7 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
               setIsMobileMenuOpen(newState)
               onMobileMenuChange?.(newState)
             }}
-            className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors"
+            className="lg:hidden p-2 hover:bg-gray-100 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={isMobileMenuOpen}
           >
@@ -310,17 +320,17 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
             <div className="flex flex-col h-[100dvh] p-6">
               {/* Header */}
               <div className="flex items-center justify-between mb-8">
-                <div className="flex items-center gap-2">
-                  <div className="w-10 h-10 bg-white rounded flex items-center justify-center">
-                    <span className="font-sans text-primary font-bold text-lg">G</span>
-                  </div>
-                  <span className="font-sans font-semibold text-white text-lg">
-                    Goyal Trading
+                <div className="flex flex-col">
+                  <span className="font-sans font-bold tracking-tight text-white text-lg sm:text-xl leading-none">
+                    Goyal Trading Company
+                  </span>
+                  <span className="font-sans text-[10px] sm:text-xs tracking-wider uppercase text-white/70 font-medium mt-1 leading-none">
+                    Textile & Sportswear Manufacturing
                   </span>
                 </div>
                 <button
                   onClick={closeMobileMenu}
-                  className="p-2 hover:bg-white/10 rounded transition-colors"
+                  className="p-2 hover:bg-white/10 rounded transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   aria-label="Close menu"
                 >
                   <X size={24} strokeWidth={2} className="text-white" />
