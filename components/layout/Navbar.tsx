@@ -28,7 +28,6 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
   const [expandedItems, setExpandedItems] = useState<Set<string>>(new Set())
   const [mobileNavLevel, setMobileNavLevel] = useState<MobileNavLevel>('main')
   const [selectedFamily, setSelectedFamily] = useState<string | null>(null)
-  const [_selectedCategory, _setSelectedCategory] = useState<string | null>(null)
   const pathname = usePathname()
   const _megaMenuRef = useRef<HTMLDivElement>(null)
 
@@ -53,7 +52,6 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
         onMobileMenuChange?.(false)
         setMobileNavLevel('main')
         setSelectedFamily(null)
-        _setSelectedCategory(null)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
@@ -162,8 +160,8 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
     }
   }
 
-  const navigateToCategory = (categorySlug: string) => {
-    _setSelectedCategory(categorySlug)
+  const navigateToCategory = (familySlug: string) => {
+    setSelectedFamily(familySlug)
     setMobileNavLevel('category')
     // Reset scroll to top when navigating to category level
     const navElement = document.querySelector('nav.flex-1')
@@ -175,7 +173,7 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
   const navigateBack = () => {
     if (mobileNavLevel === 'category') {
       setMobileNavLevel('family')
-      _setSelectedCategory(null)
+      setSelectedFamily('products')
     } else if (mobileNavLevel === 'family') {
       setMobileNavLevel('main')
       setSelectedFamily(null)
@@ -185,25 +183,24 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
   const resetMobileNav = () => {
     setMobileNavLevel('main')
     setSelectedFamily(null)
-    _setSelectedCategory(null)
   }
 
   const featuredFamilies = getAllProductFamilies()
 
   return (
     <>
-      <motion.nav
-        initial={{ y: 0 }}
-        animate={{
-          y: 0,
-          backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.98)' : '#FFFFFF',
-          boxShadow: isScrolled ? '0 4px 20px rgba(0, 0, 0, 0.08)' : 'none',
-          height: isScrolled ? 72 : 80,
-        }}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
-        className="fixed top-0 left-0 right-0 z-50 border-b border-gray-200"
-        style={{ backdropFilter: isScrolled ? 'blur(12px)' : 'none' }}
-      >
+      <header className="sticky top-0 z-50 w-full">
+        <motion.nav
+          initial={{ y: 0 }}
+          animate={{
+            y: 0,
+            backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.98)' : '#FFFFFF',
+            boxShadow: isScrolled ? '0 4px 20px rgba(0, 0, 0, 0.08)' : 'none',
+          }}
+          transition={{ duration: 0.3, ease: 'easeInOut' }}
+          className="relative h-[72px] lg:h-[80px] border-b border-gray-200"
+          style={{ backdropFilter: isScrolled ? 'blur(12px)' : 'none' }}
+        >
         <div className="container mx-auto px-6 h-full flex items-center justify-between">
           {/* Typographic Wordmark */}
           <Link href="/" className="group flex flex-col justify-center py-1 select-none rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
@@ -238,8 +235,17 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
                       type="button"
                       aria-expanded={isDropdownOpen}
                       aria-haspopup="true"
+                      onClick={() => {
+                        if (item.name === 'Products') {
+                          setIsCapabilitiesOpen(false)
+                          setIsMegaMenuOpen((prev) => !prev)
+                        } else if (item.name === 'Capabilities') {
+                          setIsMegaMenuOpen(false)
+                          setIsCapabilitiesOpen((prev) => !prev)
+                        }
+                      }}
                       className={`
-                        font-sans text-nav uppercase transition-all duration-300 relative py-2 flex items-center gap-1
+                        font-sans text-nav uppercase transition-all duration-300 relative py-2 flex items-center gap-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded
                         ${isItemActive
                           ? 'text-accent font-semibold'
                           : 'text-primary hover:text-accent'
@@ -293,6 +299,7 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
 
           {/* Mobile Menu Button */}
           <button
+            type="button"
             onClick={() => {
               const newState = !isMobileMenuOpen
               setIsMobileMenuOpen(newState)
@@ -306,6 +313,55 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
           </button>
         </div>
       </motion.nav>
+
+      {/* Mega Menu */}
+      <MegaMenu
+        isOpen={isMegaMenuOpen}
+        onClose={closeMegaMenu}
+        onMenuEnter={handleMegaMenuEnter}
+        onMenuLeave={handleMegaMenuLeave}
+      />
+
+      {/* Capabilities Dropdown */}
+      <AnimatePresence>
+        {isCapabilitiesOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="absolute top-full left-0 right-0 z-40 bg-white border-b border-gray-200 shadow-lg"
+            onMouseEnter={handleCapabilitiesDropdownEnter}
+            onMouseLeave={handleCapabilitiesDropdownLeave}
+          >
+            <div className="container mx-auto px-6 py-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+                {navigation.main.find(item => item.name === 'Capabilities')?.children?.map((child) => (
+                  <Link
+                    key={child.name}
+                    href={child.href}
+                    onClick={closeCapabilities}
+                    className="group p-4 rounded-lg hover:bg-gray-50 transition-colors"
+                  >
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                        <ArrowRight size={16} className="text-primary" />
+                      </div>
+                      <span className="font-sans text-sm font-semibold text-gray-900 group-hover:text-accent transition-colors">
+                        {child.name}
+                      </span>
+                    </div>
+                    <p className="font-body text-xs text-gray-600">
+                      {'description' in child ? child.description : 'Learn more about our capabilities'}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+      </header>
 
       {/* Mobile Menu */}
       <AnimatePresence>
@@ -388,7 +444,7 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
                                           <Link
                                             href={child.href}
                                             onClick={closeMobileMenu}
-                                            className="font-body text-body-mobile text-white/80 py-2 hover:text-accent transition-colors"
+                                            className="block font-body text-body-mobile text-white/80 py-2 hover:text-accent transition-colors"
                                           >
                                             {child.name}
                                           </Link>
@@ -403,7 +459,7 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
                                 href={item.href}
                                 onClick={closeMobileMenu}
                                 className={`
-                                  font-sans text-h3-mobile text-white py-2
+                                  block font-sans text-h3-mobile text-white py-2
                                   ${pathname === item.href ? 'text-accent' : ''}
                                 `}
                               >
@@ -431,15 +487,25 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
                         <ChevronLeft size={20} strokeWidth={2} />
                         Back
                       </button>
-                      <h3 className="font-sans text-xs font-semibold text-white/60 uppercase tracking-wider mb-3">
-                        Product Families
-                      </h3>
+                      <div className="flex items-center justify-between mb-3">
+                        <h3 className="font-sans text-xs font-semibold text-white/60 uppercase tracking-wider">
+                          Product Families
+                        </h3>
+                        <Link
+                          href="/products"
+                          onClick={closeMobileMenu}
+                          className="inline-flex items-center py-2 px-3 -mr-2 rounded font-sans text-xs font-semibold text-accent hover:underline"
+                        >
+                          View All
+                        </Link>
+                      </div>
                       <ul className="space-y-2">
                         {featuredFamilies.map((family) => (
                           <li key={family.slug}>
                             <button
+                              type="button"
                               onClick={() => navigateToCategory(family.slug)}
-                              className="w-full flex items-center justify-between px-3 py-2.5 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                              className="w-full flex items-center justify-between px-3 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
                             >
                               <span className="font-sans text-sm font-medium text-white">
                                 {family.shortName}
@@ -472,16 +538,25 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
                         if (!family) return null
                         return (
                           <>
-                            <h3 className="font-sans text-xs font-semibold text-white/60 uppercase tracking-wider mb-3">
-                              {family.name} Categories
-                            </h3>
+                            <div className="flex items-center justify-between mb-3">
+                              <h3 className="font-sans text-xs font-semibold text-white/60 uppercase tracking-wider">
+                                {family.name} Categories
+                              </h3>
+                              <Link
+                                href={`/products/${family.slug}`}
+                                onClick={closeMobileMenu}
+                                className="inline-flex items-center py-2 px-3 -mr-2 rounded font-sans text-xs font-semibold text-accent hover:underline flex-shrink-0 ml-2"
+                              >
+                                View Family
+                              </Link>
+                            </div>
                             <ul className="space-y-2">
                               {family.categories.map((category) => (
-                                <li key={category.slug}>
+                                <li key={`${family.slug}-${category.slug}`}>
                                   <Link
                                     href={`/products/${family.slug}/${category.slug}`}
                                     onClick={closeMobileMenu}
-                                    className="block px-3 py-2.5 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
+                                    className="block px-3 py-3 bg-white/10 rounded-lg hover:bg-white/20 transition-colors"
                                   >
                                     <span className="font-sans text-sm font-medium text-white">
                                       {category.name}
@@ -510,54 +585,6 @@ export function Navbar({ onMobileMenuChange }: NavbarProps = {}) {
                     Contact Us
                   </Link>
                 </Button>
-              </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Mega Menu */}
-      <MegaMenu 
-        isOpen={isMegaMenuOpen} 
-        onClose={closeMegaMenu}
-        onMenuEnter={handleMegaMenuEnter}
-        onMenuLeave={handleMegaMenuLeave}
-      />
-
-      {/* Capabilities Dropdown */}
-      <AnimatePresence>
-        {isCapabilitiesOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2, ease: 'easeOut' }}
-            className="fixed top-[72px] left-0 right-0 z-40 bg-white border-b border-gray-200 shadow-lg"
-            onMouseEnter={handleCapabilitiesDropdownEnter}
-            onMouseLeave={handleCapabilitiesDropdownLeave}
-          >
-            <div className="container mx-auto px-6 py-6">
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
-                {navigation.main.find(item => item.name === 'Capabilities')?.children?.map((child) => (
-                  <Link
-                    key={child.name}
-                    href={child.href}
-                    onClick={closeCapabilities}
-                    className="group p-4 rounded-lg hover:bg-gray-50 transition-colors"
-                  >
-                    <div className="flex items-center gap-3 mb-2">
-                      <div className="w-8 h-8 bg-primary/10 rounded-lg flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <ArrowRight size={16} className="text-primary" />
-                      </div>
-                      <span className="font-sans text-sm font-semibold text-gray-900 group-hover:text-accent transition-colors">
-                        {child.name}
-                      </span>
-                    </div>
-                    <p className="font-body text-xs text-gray-600">
-                      {'description' in child ? child.description : 'Learn more about our capabilities'}
-                    </p>
-                  </Link>
-                ))}
               </div>
             </div>
           </motion.div>

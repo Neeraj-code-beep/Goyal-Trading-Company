@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
 import { useRef } from 'react'
 import { staggerContainer, slideUp } from '@/lib/animations/variants'
 
@@ -39,6 +39,7 @@ const processSteps = [
 
 export function ManufacturingProcess() {
   const sectionRef = useRef<HTMLDivElement>(null)
+  const prefersReducedMotion = useReducedMotion()
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start end', 'end start']
@@ -83,7 +84,7 @@ export function ManufacturingProcess() {
         <div className="relative">
           {/* Timeline Line with scroll animation */}
           <motion.div
-            style={{ height: lineHeight }}
+            style={{ height: prefersReducedMotion ? '100%' : lineHeight }}
             className="hidden lg:block absolute left-1/2 transform -translate-x-1/2 w-0.5 bg-gradient-to-b from-accent/20 via-accent/40 to-accent/20"
           />
 
@@ -122,14 +123,16 @@ export function ManufacturingProcess() {
                   style={{
                     left: index % 2 === 0 ? 'calc(100% + 0.5rem)' : '-0.5rem',
                   }}
-                  animate={{
-                    scale: [1, 1.2, 1],
-                  }}
-                  transition={{
-                    duration: 2,
-                    repeat: Infinity,
-                    repeatDelay: 1,
-                  }}
+                  animate={prefersReducedMotion ? undefined : { scale: [1, 1.2, 1] }}
+                  transition={
+                    prefersReducedMotion
+                      ? undefined
+                      : {
+                          duration: 2,
+                          repeat: Infinity,
+                          repeatDelay: 1,
+                        }
+                  }
                 />
               </motion.div>
             ))}

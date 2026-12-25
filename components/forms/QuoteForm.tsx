@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useState, useEffect, useTransition } from 'react'
 import { submitQuoteInquiry, InquiryActionState } from '@/app/actions/inquiry'
 import { Button } from '@/components/ui/Button'
 import { siteConfig } from '@/config/site'
@@ -34,14 +34,19 @@ export function QuoteForm({
 }: QuoteFormProps) {
   const [isPending, startTransition] = useTransition()
   const [state, setState] = useState<InquiryActionState | null>(null)
+  const [minDeliveryDate, setMinDeliveryDate] = useState<string | undefined>(undefined)
 
-  // Minimum allowed delivery date is today in India (Asia/Kolkata)
-  const minDeliveryDate = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).format(new Date())
+  useEffect(() => {
+    // Minimum allowed delivery date is today in India (Asia/Kolkata), set post-mount for SSR hydration safety
+    setMinDeliveryDate(
+      new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'Asia/Kolkata',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date())
+    )
+  }, [])
 
   const [formData, setFormData] = useState<QuoteFormData>({
     name: initialData.name || '',

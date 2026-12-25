@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { constructMetadata } from '@/config/seo'
 
@@ -16,12 +17,13 @@ export default function QualityAssurancePage() {
       <section className="relative min-h-[50vh] lg:min-h-[60vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 30%'
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=1920&q=80"
+            alt="Textile quality assurance inspection"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_30%]"
           />
         </div>
 
@@ -62,10 +64,13 @@ export default function QualityAssurancePage() {
               <div className="relative">
                 {/* Main Image Card */}
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80)' }}
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
+                    <Image
+                      src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=800&q=80"
+                      alt="Finished apparel quality verification"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -104,7 +109,7 @@ export default function QualityAssurancePage() {
               </span>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-3xl mx-auto">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
               <div className="text-center p-4 bg-white rounded-xl shadow-sm">
                 <div className="font-sans text-h2 text-primary mb-1">SINCE 2000</div>
                 <div className="font-body text-xs text-gray-500">ESTABLISHED YEAR</div>

@@ -27,7 +27,6 @@
   /* Standard Heading Hierarchy */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
-    color: #1A365D;
     font-weight: 600;
     letter-spacing: -0.015em;
   }

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { constructMetadata } from '@/config/seo'
 
@@ -16,12 +17,13 @@ export default function ManufacturingPage() {
       <section className="relative min-h-[50vh] lg:min-h-[60vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1504384308090-c54be3852f33?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 40%'
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1920&q=80"
+            alt="Manufacturing capabilities workshop"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_40%]"
           />
         </div>
 

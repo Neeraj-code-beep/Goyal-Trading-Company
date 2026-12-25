@@ -1,6 +1,6 @@
 'use client'
 
-import { ButtonHTMLAttributes, forwardRef } from 'react'
+import React, { ButtonHTMLAttributes, forwardRef } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { Loader2 } from 'lucide-react'
@@ -68,6 +68,26 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           transition: { duration: 0.15, ease: 'easeOut' },
         }
       : {}
+
+    if (asChild && React.isValidElement<{ className?: string }>(children)) {
+      return (
+        <motion.span
+          className={cn('inline-flex', fullWidth && 'w-full')}
+          {...motionProps}
+        >
+          {React.cloneElement(children, {
+            className: cn(
+              baseStyles,
+              variants[variant],
+              sizes[size],
+              fullWidth && 'w-full',
+              className,
+              children.props.className
+            ),
+          })}
+        </motion.span>
+      )
+    }
 
     if (asChild) {
       return (

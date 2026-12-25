@@ -1,5 +1,3 @@
-"use client";
-
 import { Mail, Phone, MapPin, Linkedin, Twitter, Instagram } from "lucide-react";
 import Link from "next/link";
 import { navigation } from "@/config/navigation";
@@ -59,7 +57,7 @@ export function Footer() {
 
           {/* Products */}
           <div>
-            <h3 className="mb-4 font-sans text-h3-mobile md:text-h3-tablet lg:text-h3">Products</h3>
+            <h3 className="mb-4 font-sans text-h3-mobile text-white md:text-h3-tablet lg:text-h3">Products</h3>
             <ul className="space-y-2">
               {navigation.footer.products.map((item) => (
                 <li key={item.name}>
@@ -76,7 +74,7 @@ export function Footer() {
 
           {/* Capabilities */}
           <div>
-            <h3 className="mb-4 font-sans text-h3-mobile md:text-h3-tablet lg:text-h3">
+            <h3 className="mb-4 font-sans text-h3-mobile text-white md:text-h3-tablet lg:text-h3">
               Capabilities
             </h3>
             <ul className="space-y-2">
@@ -95,7 +93,7 @@ export function Footer() {
 
           {/* Support */}
           <div>
-            <h3 className="mb-4 font-sans text-h3-mobile md:text-h3-tablet lg:text-h3">Support</h3>
+            <h3 className="mb-4 font-sans text-h3-mobile text-white md:text-h3-tablet lg:text-h3">Support</h3>
             <ul className="space-y-2">
               {navigation.footer.support.map((item) => (
                 <li key={item.name}>

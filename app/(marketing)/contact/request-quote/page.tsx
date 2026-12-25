@@ -90,7 +90,7 @@ export default async function RequestQuotePage({ searchParams }: PageProps) {
               {/* Right Column: Verified Contact & Desk Info (4 cols) */}
               <div className="lg:col-span-4 space-y-6">
                 <div className="bg-primary rounded-2xl p-7 text-white shadow-md">
-                  <h3 className="font-sans text-xl font-bold mb-4 flex items-center gap-2">
+                  <h3 className="font-sans text-xl font-bold text-white mb-4 flex items-center gap-2">
                     <span>Direct Sales Desk</span>
                   </h3>
                   <p className="font-body text-xs text-white/70 mb-6 leading-relaxed">
@@ -166,7 +166,7 @@ export default async function RequestQuotePage({ searchParams }: PageProps) {
                 <div className="bg-gray-50 rounded-2xl p-7 border border-gray-200">
                   <div className="flex items-center gap-2 mb-3 text-primary">
                     <Clock size={18} className="text-accent" />
-                    <h4 className="font-sans font-bold text-sm">Procurement Review</h4>
+                    <h4 className="font-sans font-bold text-sm text-primary">Procurement Review</h4>
                   </div>
                   <p className="font-body text-xs text-gray-600 leading-relaxed mb-4">
                     Wholesale quotations are evaluated according to garment technical specifications, fabric GSM composition, target quantities, and customization requirements. Please provide complete specifications for accurate evaluation.

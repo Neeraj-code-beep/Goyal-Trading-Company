@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getProductFamily, getAllProductFamilies } from '@/data/products'
 import { type ProductFamilySlug } from '@/types/product'
@@ -91,12 +92,13 @@ export default async function FamilyPage({ params }: PageProps) {
       <section className="relative min-h-[45vh] lg:min-h-[50vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 40%',
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1920&q=80"
+            alt={`${family.name} manufacturing range`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_40%]"
           />
         </div>
 
@@ -163,7 +165,7 @@ export default async function FamilyPage({ params }: PageProps) {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {family.categories.map((category) => (
                 <CategoryCard
-                  key={category.slug}
+                  key={`${family.slug}-${category.slug}`}
                   category={category}
                   familySlug={family.slug}
                 />
@@ -218,7 +220,7 @@ export default async function FamilyPage({ params }: PageProps) {
         />
 
         <div className="container mx-auto px-6 text-center relative z-10 max-w-3xl">
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold mb-4 leading-tight">
+          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
             Institutional Procurement for {family.name}
           </h2>
           <p className="font-body text-base text-gray-200 mb-8 leading-relaxed">

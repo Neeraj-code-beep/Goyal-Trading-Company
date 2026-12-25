@@ -1,11 +1,14 @@
 import { Metadata } from 'next'
 import Link from 'next/link'
 import { Home, Package, PhoneCall, HelpCircle } from 'lucide-react'
+import { constructMetadata } from '@/config/seo'
 
-export const metadata: Metadata = {
-  title: '404 - Page Not Found | Goyal Trading Company',
-  description: 'The page you are looking for does not exist or has been moved. Explore our sportswear manufacturing catalog or contact Goyal Trading Company.',
-}
+export const metadata: Metadata = constructMetadata({
+  title: '404 - Page Not Found',
+  description:
+    'The page you are looking for does not exist or has been moved. Explore our sportswear manufacturing catalog or contact Goyal Trading Company.',
+  noIndex: true,
+})
 
 export default function NotFound() {
   return (

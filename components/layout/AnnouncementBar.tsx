@@ -46,11 +46,10 @@ export function AnnouncementBar({
           animate={{ opacity: 1, height: 40 }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.3, ease: 'easeOut' }}
-          className="bg-primary text-white border-b border-primary-light/30 h-[40px]"
-          style={{ height: isAnimatingOut ? 0 : 40 }}
+          className="bg-primary text-white border-b border-primary-light/30 min-h-[40px] py-2"
         >
-          <div className="container mx-auto px-6 h-full flex items-center justify-center relative">
-            <div className="flex items-center gap-4 font-sans text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm font-semibold">
+          <div className="container mx-auto px-10 sm:px-12 h-full flex items-center justify-center relative">
+            <div className="flex items-center justify-center text-center gap-3 font-sans text-body-sm-mobile md:text-body-sm-tablet lg:text-body-sm font-semibold">
               <span>{message}</span>
               {link && (
                 <a

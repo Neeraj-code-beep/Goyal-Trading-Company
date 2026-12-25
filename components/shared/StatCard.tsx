@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { useRef, useEffect, useState } from 'react'
 import { LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/utils'
@@ -24,9 +24,9 @@ export function StatCard({
 }: StatCardProps) {
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
-  const [displayValue, setDisplayValue] = useState(0)
+  const [displayValue, setDisplayValue] = useState(typeof value === 'number' ? value : 0)
   const [hasAnimated, setHasAnimated] = useState(false)
-  const prefersReducedMotion = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false
+  const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
     if (isInView && !hasAnimated && typeof value === 'number' && !prefersReducedMotion) {

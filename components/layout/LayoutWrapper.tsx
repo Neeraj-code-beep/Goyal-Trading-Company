@@ -14,7 +14,7 @@ export function LayoutWrapper({ children }: LayoutWrapperProps) {
   return (
     <>
       <Navbar onMobileMenuChange={setIsMobileMenuOpen} />
-      <div className="pt-20 lg:pt-24">
+      <div>
         {children}
       </div>
       <WhatsAppButton hidden={isMobileMenuOpen} />

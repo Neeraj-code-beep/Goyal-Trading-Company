@@ -350,7 +350,7 @@ export default async function ProductPage({ params }: PageProps) {
         />
 
         <div className="container mx-auto px-6 text-center relative z-10 max-w-3xl">
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold mb-4 leading-tight">
+          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
             Order Custom {product.name}
           </h2>
           <p className="font-body text-base text-gray-200 mb-8 leading-relaxed">

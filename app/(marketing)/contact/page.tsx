@@ -304,7 +304,7 @@ export default function ContactPage() {
                       <Clock size={20} />
                     </div>
                     <div>
-                      <h3 className="font-sans text-lg font-bold">Inquiry Evaluation</h3>
+                      <h3 className="font-sans text-lg font-bold text-white">Inquiry Evaluation</h3>
                       <p className="font-body text-xs text-white/70">B2B Wholesale & Custom Manufacturing</p>
                     </div>
                   </div>

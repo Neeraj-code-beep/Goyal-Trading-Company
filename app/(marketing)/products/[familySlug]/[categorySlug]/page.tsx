@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getCategory, getAllProductFamilies, getProductFamily } from '@/data/products'
 import { type ProductFamilySlug } from '@/types/product'
@@ -103,12 +104,13 @@ export default async function CategoryPage({ params }: PageProps) {
       <section className="relative min-h-[42vh] lg:min-h-[48vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 40%',
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=1920&q=80"
+            alt={`${category.name} garment category`}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_40%]"
           />
         </div>
 
@@ -196,7 +198,7 @@ export default async function CategoryPage({ params }: PageProps) {
         />
 
         <div className="container mx-auto px-6 text-center relative z-10 max-w-3xl">
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold mb-4 leading-tight">
+          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
             Custom {category.name} Manufacturing
           </h2>
           <p className="font-body text-base text-gray-200 mb-8 leading-relaxed">

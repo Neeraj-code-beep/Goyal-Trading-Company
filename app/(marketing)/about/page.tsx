@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { BusinessMetricsGrid } from './BusinessMetricsGrid'
 import { getCatalogueStats } from '@/data/products'
@@ -19,12 +20,13 @@ export default function AboutPage() {
       <section className="relative min-h-[60vh] lg:min-h-[70vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 30%'
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=1920&q=80"
+            alt="Apparel manufacturing operations"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_30%]"
           />
         </div>
 
@@ -73,10 +75,13 @@ export default function AboutPage() {
               <div className="relative">
                 {/* Main Image Card */}
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80)' }}
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
+                    <Image
+                      src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80"
+                      alt="Sportswear manufacturing showcase"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -129,13 +134,15 @@ export default function AboutPage() {
             <div className="relative">
               {/* Image Card */}
               <div className="relative rounded-2xl overflow-hidden shadow-xl">
-                <div
-                  className="aspect-[4/3] bg-cover bg-center"
-                  style={{
-                    backgroundImage: 'url(https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80)',
-                    objectPosition: 'center 30%'
-                  }}
-                />
+                <div className="relative aspect-[4/3]">
+                  <Image
+                    src="https://images.unsplash.com/photo-1556906781-9a412961c28c?auto=format&fit=crop&w=800&q=80"
+                    alt="Garment production workshop"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover object-[center_30%]"
+                  />
+                </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
                 <div className="absolute bottom-6 left-6 right-6">
                   <div className="bg-white/10 backdrop-blur-sm rounded-xl p-4 border border-white/20">
@@ -148,7 +155,7 @@ export default function AboutPage() {
               </div>
 
               {/* Floating Stats Card */}
-              <div className="absolute -bottom-6 -right-6 bg-white rounded-xl p-6 shadow-xl border border-gray-100">
+              <div className="absolute -bottom-4 right-2 sm:-bottom-6 sm:-right-6 bg-white rounded-xl p-5 sm:p-6 shadow-xl border border-gray-100">
                 <div className="space-y-4">
                   <div>
                     <div className="font-sans text-display-3 font-bold text-accent">2000</div>
@@ -240,37 +247,49 @@ export default function AboutPage() {
               {/* Product Collage */}
               <div className="relative grid grid-cols-2 gap-4">
                 <div className="space-y-4">
-                  <div className="aspect-square rounded-xl overflow-hidden shadow-lg">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=400&q=80)' }}
+                  <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=400&q=80"
+                      alt="Athletic wear textile sample"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
                     />
                   </div>
-                  <div className="aspect-square rounded-xl overflow-hidden shadow-lg">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=400&q=80)' }}
+                  <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=400&q=80"
+                      alt="Wholesale t-shirt lineup"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
                 <div className="space-y-4 pt-8">
-                  <div className="aspect-square rounded-xl overflow-hidden shadow-lg">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=400&q=80)' }}
+                  <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=400&q=80"
+                      alt="Custom printed apparel"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
                     />
                   </div>
-                  <div className="aspect-square rounded-xl overflow-hidden shadow-lg">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=400&q=80)' }}
+                  <div className="relative aspect-square rounded-xl overflow-hidden shadow-lg">
+                    <Image
+                      src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&w=400&q=80"
+                      alt="Institutional garment collection"
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 25vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Floating Badge */}
-              <div className="absolute -bottom-4 -left-4 bg-accent text-white rounded-xl p-4 shadow-xl">
+              <div className="absolute -bottom-4 left-2 sm:-left-4 bg-accent text-white rounded-xl p-4 shadow-xl">
                 <div className="text-center">
                   <div className="font-sans text-2xl font-bold">{stats.categoryCount}</div>
                   <div className="font-body text-xs">Categories</div>

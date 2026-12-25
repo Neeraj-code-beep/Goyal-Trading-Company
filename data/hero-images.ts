@@ -65,7 +65,7 @@ export const heroSlides: HeroSlide[] = [
       label: 'Explore Polo Shirts',
       href: '/products/t-shirts'
     },
-    imageUrl: 'https://images.unsplash.com/photo-1625910513413-5fc458a22d1c?auto=format&fit=crop&w=1920&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb?auto=format&fit=crop&w=1920&q=80',
     imageAlt: 'Premium polo shirts'
   },
   {
@@ -117,7 +117,7 @@ export const heroSlides: HeroSlide[] = [
       label: 'View Industrial Wear',
       href: '/products/corporate-wear'
     },
-    imageUrl: 'https://images.unsplash.com/photo-1504384308090-c54be3852f33?auto=format&fit=crop&w=1920&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80',
     imageAlt: 'Industrial workwear and safety gear'
   },
   {
@@ -143,7 +143,7 @@ export const heroSlides: HeroSlide[] = [
       label: 'View Winter Wear',
       href: '/products/track-suits-activewear'
     },
-    imageUrl: 'https://images.unsplash.com/photo-1544923246-77307dd628b1?auto=format&fit=crop&w=1920&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1920&q=80',
     imageAlt: 'Winter jackets and cold weather gear'
   }
 ]

@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { ProductImageFallback } from '@/components/ui/ProductImageFallback'
 import { getCatalogueStats } from '@/data/products'
@@ -58,12 +59,13 @@ export default function GalleryPage() {
       <section className="relative min-h-[50vh] lg:min-h-[60vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 30%'
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1920&q=80"
+            alt="Apparel product gallery"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_30%]"
           />
         </div>
 
@@ -104,10 +106,13 @@ export default function GalleryPage() {
               <div className="relative">
                 {/* Main Image Card */}
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80)' }}
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
+                    <Image
+                      src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=80"
+                      alt="Manufactured garment collection"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -204,10 +209,10 @@ export default function GalleryPage() {
             
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                { name: 'Shorts', href: '/products' },
-                { name: 'Bags', href: '/products' },
-                { name: 'Caps', href: '/products' },
-                { name: 'Swimming', href: '/products' },
+                { name: 'Shorts', href: '/products/shorts' },
+                { name: 'Bags', href: '/products/bags-accessories/bags' },
+                { name: 'Caps', href: '/products/bags-accessories/caps' },
+                { name: 'Swimming', href: '/products/swimming-water-sports' },
               ].map((item) => (
                 <Link
                   key={item.name}

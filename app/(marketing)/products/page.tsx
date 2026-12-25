@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import { getAllProductFamilies, getAllCategories, getAllProducts, getCatalogueStats } from '@/data/products'
 import Link from 'next/link'
 import { ProductCatalogueExplorer } from '@/components/products/ProductCatalogueExplorer'
@@ -24,12 +25,13 @@ export default function ProductsPage() {
       <section className="relative min-h-[50vh] lg:min-h-[55vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 35%',
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1920&q=80"
+            alt="B2B apparel product catalogue"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_35%]"
           />
         </div>
 
@@ -156,7 +158,7 @@ export default function ProductsPage() {
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
               {allCategories.map((category) => (
                 <Link
-                  key={category.slug}
+                  key={`${category.familySlug}-${category.slug}`}
                   href={`/products/${category.familySlug}/${category.slug}`}
                   className="p-4 bg-gray-50 hover:bg-white rounded-xl border border-gray-200 hover:border-accent/40 hover:shadow-sm transition-all group"
                 >
@@ -192,7 +194,7 @@ export default function ProductsPage() {
           <span className="font-sans text-xs font-bold text-accent uppercase tracking-widest mb-3 inline-block">
             Institutional Procurement &amp; Bulk Supply
           </span>
-          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold mb-4 leading-tight">
+          <h2 className="font-sans text-3xl sm:text-4xl font-extrabold text-white mb-4 leading-tight">
             Need Custom Apparel Specifications?
           </h2>
           <p className="font-body text-base sm:text-lg text-gray-200 mb-8 leading-relaxed">

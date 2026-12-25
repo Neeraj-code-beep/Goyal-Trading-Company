@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { ChevronDown } from 'lucide-react'
+import Image from 'next/image'
 import Link from 'next/link'
 
 const faqs = [
@@ -92,12 +93,13 @@ export default function FAQPage() {
       <section className="relative min-h-[50vh] lg:min-h-[60vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 35%'
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1920&q=80"
+            alt="B2B procurement support desk"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_35%]"
           />
         </div>
 
@@ -132,10 +134,13 @@ export default function FAQPage() {
               <div className="relative">
                 {/* Main Image Card */}
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80)' }}
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
+                    <Image
+                      src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=800&q=80"
+                      alt="Business inquiry consultation"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -143,7 +148,7 @@ export default function FAQPage() {
                 {/* Floating Questions Badge */}
                 <div className="absolute -bottom-6 -left-6 bg-accent text-white rounded-xl p-4 shadow-xl">
                   <div className="text-center">
-                    <div className="font-sans text-2xl font-bold">20+</div>
+                    <div className="font-sans text-2xl font-bold">12</div>
                     <div className="font-body text-xs">FAQs</div>
                   </div>
                 </div>

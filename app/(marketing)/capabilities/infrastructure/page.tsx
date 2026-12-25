@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 import { constructMetadata } from '@/config/seo'
 
@@ -16,12 +17,13 @@ export default function InfrastructurePage() {
       <section className="relative min-h-[50vh] lg:min-h-[60vh] flex items-center bg-gradient-to-br from-primary via-primary-dark to-accent overflow-hidden">
         {/* Background Image */}
         <div className="absolute inset-0 z-0">
-          <div
-            className="absolute inset-0 bg-cover bg-center object-cover"
-            style={{
-              backgroundImage: 'url(https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80)',
-              objectPosition: 'center 35%'
-            }}
+          <Image
+            src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80"
+            alt="Apparel production infrastructure"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[center_35%]"
           />
         </div>
 
@@ -62,10 +64,13 @@ export default function InfrastructurePage() {
               <div className="relative">
                 {/* Main Image Card */}
                 <div className="relative bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
-                  <div className="aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
-                    <div
-                      className="w-full h-full bg-cover bg-center"
-                      style={{ backgroundImage: 'url(https://images.unsplash.com/photo-1565514020176-6c3c8b8f4a3a?auto=format&fit=crop&w=800&q=80)' }}
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden bg-white/5">
+                    <Image
+                      src="https://images.unsplash.com/photo-1558171813-4c088753af8f?auto=format&fit=crop&w=800&q=80"
+                      alt="Production facility operations"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 45vw"
+                      className="object-cover"
                     />
                   </div>
                 </div>
@@ -111,7 +116,7 @@ export default function InfrastructurePage() {
               <div className="bg-white rounded-2xl p-8 border border-gray-100 shadow-sm">
                 <h3 className="font-sans text-h3 text-primary mb-6">Address</h3>
                 <address className="font-body text-body text-gray-600 leading-relaxed not-italic">
-                  No. E-187, First Floor, Near Indra Park, Opp. Metro Piller 180, Shastri Nagar, Delhi - 110052, India
+                  No. E-187, First Floor, Near Indra Park, Opp. Metro Pillar 180, Shastri Nagar, Delhi - 110052, India
                 </address>
               </div>
 
@@ -296,10 +301,10 @@ export default function InfrastructurePage() {
               Request a Quote
             </Link>
             <Link
-              href="/capabilities"
+              href="/capabilities/manufacturing"
               className="inline-block px-8 py-4 bg-white/10 text-white font-sans font-semibold rounded-lg hover:bg-white/20 transition-colors border border-white/30"
             >
-              View Capabilities
+              View Manufacturing
             </Link>
           </div>
         </div>

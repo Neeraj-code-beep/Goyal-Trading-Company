@@ -28,7 +28,7 @@ export function InquiryCTA() {
           </span>
           <h2
             id="inquiry-cta-heading"
-            className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 leading-tight tracking-tight"
+            className="font-sans text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-4 leading-tight tracking-tight"
           >
             Start Your Bulk Procurement Inquiry
           </h2>

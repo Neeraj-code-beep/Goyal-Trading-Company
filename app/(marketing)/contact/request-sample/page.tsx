@@ -88,7 +88,7 @@ export default async function RequestSamplePage({ searchParams }: PageProps) {
               {/* Right Column: Verified Policy & Contact (4 cols) */}
               <div className="lg:col-span-4 space-y-6">
                 <div className="bg-primary rounded-2xl p-7 text-white shadow-md">
-                  <h3 className="font-sans text-xl font-bold mb-4">
+                  <h3 className="font-sans text-xl font-bold text-white mb-4">
                     Sample Evaluation Policy
                   </h3>
                   <div className="space-y-3.5 text-xs text-white/85 leading-relaxed">
